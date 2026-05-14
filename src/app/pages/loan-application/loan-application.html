@@ -1,0 +1,157 @@
+<div class="container-fluid mt-3" style="background-color: #ececec;">
+  <h1 class="text-center mb-2">Loan Application Form</h1>
+
+  <form novalidate>
+    <div class="row">
+      <!-- LEFT SECTION -->
+      <div class="col-8">
+        <div class="card">
+          <div class="card-body">
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="fullName" class="form-label">Full Name:</label>
+                <input type="text" [(ngModel)]="application.fullName" name="fullName" id="fullName" class="form-control" required>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-4">
+                <label for="dob" class="form-label">Date of Birth:</label>
+                <input type="date" [(ngModel)]="application.dateOfBirth" name="dateOfBirth" id="dob" class="form-control" required>
+              </div>
+              <div class="col-md-4">
+                <label for="email" class="form-label">Email:</label>
+                <input type="email" [(ngModel)]="application.email" name="email" id="email" class="form-control" required>
+              </div>
+              <div class="col-md-4">
+                <label for="phone" class="form-label">Phone Number:</label>
+                <input type="tel" [(ngModel)]="application.phone" name="phone" id="phone" class="form-control" required>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-12">
+                <label for="address" class="form-label">Address:</label>
+                <textarea id="address" name="address" [(ngModel)]="application.address" class="form-control"></textarea>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-4">
+                <label for="City" class="form-label">City:</label>
+                <input id="city" name="city" type="text" [(ngModel)]="application.city" class="form-control" required>
+              </div>
+              <div class="col-md-4">
+                <label for="state" class="form-label">State:</label>
+                <input id="state" name="state" type="text" [(ngModel)]="application.state" class="form-control" required>
+              </div>
+              <div class="col-md-4">
+                <label for="zipCode" class="form-label">Zip Code:</label>
+                <input id="zipCode" name="zipCode" type="text" [(ngModel)]="application.zipCode" class="form-control" required>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-4">
+                <label for="annualIncome" class="form-label">Annual Income:</label>
+                <input type="number" id="annualIncome" name="annualIncome" [(ngModel)]="application.annualIncome"
+                  class="form-control" min="10000" required>
+              </div>
+              <div class="col-md-4">
+                <label for="employmentStatus" class="form-label">Employment Status:</label>
+                <select id="employmentStatus" name="employmentStatus" [(ngModel)]="application.employmentStatus" class="form-control" required>
+                  <option value="employed">Employed</option>
+                  <option value="self-employed">Self-Employed</option>
+                  <option value="unemployed">Unemployed</option>
+                  <option value="retired">Retired</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label for="creditScore" class="form-label">Credit Score:</label>
+                <input id="creditScore" name="creditScore" type="number" [(ngModel)]="application.creditScore" class="form-control" min="300"
+                  max="850" required>
+              </div>
+            </div>
+
+            <div class="mb-3 mt-4">
+              <label for="assets" class="form-label">Assets:</label>
+              <textarea id="assets" name="assets" [(ngModel)]="application.assets" class="form-control"
+                placeholder="Describe your assets (e.g., property, vehicle, etc.)"></textarea>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    <!-- RIGHT SECTION -->
+    <div class="col-4">
+      <div class="card">
+        <div class="card-body">
+
+          <h4 class="mb-3">Current Loans</h4>
+
+          <div class="loan-group">
+            <div class="row mb-3">
+              <div class="col-md-4">
+                <label for="bankName" class="form-label">Bank Name:</label>
+                <input id="bankName" name="bankName" type="text" [(ngModel)]="loan.bankName" class="form-control">
+              </div>
+              <div class="col-md-4">
+                <label for="loanAmount" class="form-label">Loan Amount:</label>
+                <input id="loanAmount" name="loanAmount" type="number" [(ngModel)]="loan.loanAmount" class="form-control" min="0" />
+              </div>
+              <div class="col-md-4">
+                <label for="emi" class="form-label">EMI:</label>
+                <input id="emi" name="emi" type="number" [(ngModel)]="loan.emi" class="form-control" min="0">
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-secondary mb-3" (click)="addLoan()">
+            Add Another Loan
+          </button>
+
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>Sr No</th>
+                <th>Bank</th>
+                <th>Loan Amount</th>
+                <th>EMI</th>
+              </tr>
+            </thead>
+
+            @if(application.Loans.length === 0){
+              <tbody>
+                <tr>
+                  <td class="text-center" colspan="4"> No Loans </td>
+                </tr>
+              </tbody>
+            }@else{
+              <tbody>
+                @for(item of application.Loans; track $index){
+                  <tr>
+                    <td>{{$index + 1}}</td>
+                    <td>{{item.bankName}}</td>
+                    <td>{{item.loanAmount}}</td>
+                    <td>{{item.emi}}</td>
+                  </tr>
+                }
+              </tbody>
+            }
+
+          </table>
+        </div>
+      </div>
+    </div>
+    </div>
+  </form>
+
+  <!-- SUBMIT -->
+  <button type="button" class="btn btn-primary btn-lg" (click)="onSubmit()">
+    Submit Application
+  </button>
+
+  <div id="result" class="mt-4"></div>
+</div>

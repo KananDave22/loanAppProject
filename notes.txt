@@ -1,0 +1,15 @@
+Installing All the dependencies (BootStrap, and Font Awesome)
+
+iN PAGES We have created 2 components, applicationList, and Loan-applicationList
+Now once the components are defined we will route them
+
+
+We have created a model, and that we will be using in the components
+
+We have created the object and we have binded that to our template
+
+
+On clicking the add button in the 2nd table on UI, we have to push every detail of that into a Loan array that we have created inside the
+
+
+For the Api, first we will be using the http client that we will be analysing in the app.config.js, and then creating the service. 
