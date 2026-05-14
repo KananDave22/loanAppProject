@@ -1,59 +1,54 @@
-# LoanApp
+# Loan Application Project
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.9.
+This repository contains a simple Loan Application web app built with Angular. The project is intended for learning purposes as I explore and practice Angular development concepts.
 
-## Development server
+## About the Project
 
-To start a local development server, run:
+The Loan Application Project is a basic Angular application that demonstrates the following:
 
-```bash
-ng serve
-```
+- Component-based architecture
+- Routing between pages
+- Basic service usage
+- Simple data modeling
+- Styling and templating
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+**Note:** This project is not intended for production use. It is a personal learning exercise to understand Angular fundamentals.
 
-## Code scaffolding
+## Features
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Home page
+- Loan application form
+- Application list view
+- Basic navigation and styling
 
-```bash
-ng generate component component-name
-```
+## Getting Started
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Prerequisites
 
-```bash
-ng generate --help
-```
+- [Node.js](https://nodejs.org/) (v14 or higher recommended)
+- [npm](https://www.npmjs.com/) (comes with Node.js)
+- [Angular CLI](https://angular.io/cli) (install globally with `npm install -g @angular/cli`)
 
-## Building
+### Installation
 
-To build the project run:
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/KananDave22/loanAppProject.git
+   cd loanAppProject/loanApp
 
-```bash
-ng build
-```
+2. **Install Dependencies:**
+   ```bash
+   npm install
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+3. **Run the development server:**
+   ```bash
+   ng serve
 
-## Running unit tests
+## Project Structure
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- `src/app/` — Main application code (components, services, models)
+- `src/app/pages/` — Application pages (Home, Application List, Loan Application)
+- `src/app/Service/` — Angular services
+- `src/app/model/` — Data models
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Note:** This project was completed as part of my learning journey with a Learning Partner. It is intended for educational purposes while I practice and explore Angular development.
